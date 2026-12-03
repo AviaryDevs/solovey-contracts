@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "references": {
+    "contracts.module": "github.com/AviaryDevs/solovey-contracts"
+  },
+  "registryProjectionSHA256": "efb4e23695cd758f7eaaecaad462bac9d8245c4e64eac0f4ec7278ac6ad11eff"
+}

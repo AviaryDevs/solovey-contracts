@@ -208,7 +208,7 @@ import (
 	"fmt"
 	"log"
 
-	managementv1 "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+	managementv1 "github.com/AviaryDevs/solovey-contracts/management/v1"
 )
 
 func main() {
@@ -232,7 +232,7 @@ func main() {
 | :--- | :--- | :--- |
 | **Протокол контракта** | `solovey.management/v1` | Сетевой протокол и спецификация JSON Schema. |
 | **Go-модуль** | `v1.0.0` (Semantic Versioning) | Git-теги релизов данного репозитория Go. |
-| **Продуктовый релиз** | CalVer (например, `2026.3.2-beta.10`) | Управляется независимо репозиторием `MalenkiySolovey/solovey-ui`. |
+| **Продуктовый релиз** | CalVer (например, `2026.3.2-beta.10`) | Управляется независимо репозиторием [Solovey UI](https://github.com/AviaryDevs/solovey-ui). |
 
 ### Правила валидации и технические ограничения
 
@@ -293,15 +293,15 @@ node tools/generate.mjs
 Сторонние компоненты (включая `solovey-ui` и будущие сервисы Node) импортируют публичный Go-пакет:
 
 ```bash
-go get github.com/MalenkiySolovey/solovey-contracts@v1.0.0
+go get github.com/AviaryDevs/solovey-contracts@v1.0.2
 ```
 
 ```go
-import "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+import "github.com/AviaryDevs/solovey-contracts/management/v1"
 ```
 
 При интеграции обязательно соблюдение следующих правил:
-- Зависимость объявляется только от неизменяемых опубликованных версий (например, `v1.0.0`).
+- Зависимость объявляется только от неизменяемых опубликованных версий. Теги `v1.0.0` и `v1.0.1` сохраняют прежний путь Go-модуля. Не смешивайте старый и новый пути в одном приложении.
 - Контрольные суммы обязательно фиксируются в `go.sum`.
 - Запрещается использовать локальные директивы `replace` или копировать код контрактов внутрь зависимых проектов.
 - При выполнении проверок в CI необходимо использовать `GOWORK=off` для исключения неявных локальных переопределений.
