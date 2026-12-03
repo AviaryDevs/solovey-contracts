@@ -19,7 +19,13 @@ const generatorSHA256 = '23aa4df0d97f342e616ad943f7c13e131ebe0777089386115c50a23
 
 export function verifySource(directory = root) {
   const read = name => fs.readFileSync(path.join(directory,name),'utf8').replaceAll('\r\n','\n')
-  assert.equal(read('go.mod'),'module github.com/MalenkiySolovey/solovey-contracts\n\ngo 1.26.10\n','module identity/dependency drift')
+  const {version,references,registryProjectionSHA256} = JSON.parse(read('.github/solovey-sources.json'))
+  assert.equal(version,1,'unsupported source registry projection')
+  assert.deepEqual(Object.keys(references),['contracts.module'],'unexpected source registry fields')
+  assert.equal(digest(JSON.stringify({version,references})),registryProjectionSHA256,'source registry projection digest drift')
+  const module = references['contracts.module']
+  assert.match(module,/^github\.com\/[a-z0-9-]+\/[a-z0-9][a-z0-9._-]*$/i,'invalid source registry module')
+  assert.equal(read('go.mod'),`module ${module}\n\ngo 1.26.10\n`,'module identity/dependency drift')
   const provenance = JSON.parse(read('SOURCE_PROVENANCE.json'))
   assert.equal(provenance.source.repository,'MalenkiySolovey/solovey-ui')
   assert.equal(provenance.source.contractCommit,'72753f9f37b134e9949a766496b658415401e0f7')

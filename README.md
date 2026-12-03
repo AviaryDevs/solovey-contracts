@@ -208,7 +208,7 @@ import (
 	"fmt"
 	"log"
 
-	managementv1 "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+	managementv1 "github.com/AviaryDevs/solovey-contracts/management/v1"
 )
 
 func main() {
@@ -232,7 +232,7 @@ func main() {
 | :--- | :--- | :--- |
 | **Contract Protocol** | `solovey.management/v1` | Protocol wire contract and JSON Schema specification. |
 | **Go Module** | `v1.0.0` (Semantic Versioning) | Git release tags for this Go repository. |
-| **Product Release** | CalVer (e.g., `2026.3.2-beta.10`) | Managed independently by `MalenkiySolovey/solovey-ui`. |
+| **Product Release** | CalVer (e.g., `2026.3.2-beta.10`) | Managed independently by [Solovey UI](https://github.com/AviaryDevs/solovey-ui). |
 
 ### Validation Rules and Constraints
 
@@ -293,15 +293,15 @@ node tools/generate.mjs
 Consuming projects (such as `solovey-ui` and future Node components) import the qualified Go package:
 
 ```bash
-go get github.com/MalenkiySolovey/solovey-contracts@v1.0.0
+go get github.com/AviaryDevs/solovey-contracts@v1.0.2
 ```
 
 ```go
-import "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+import "github.com/AviaryDevs/solovey-contracts/management/v1"
 ```
 
 Consuming repositories must adhere to the following integration guidelines:
-- Depend only on immutable, published release tags (e.g., `v1.0.0`).
+- Depend only on immutable, published release tags. Tags `v1.0.0` and `v1.0.1` retain the previous Go module path. Do not mix old and new module paths in one application.
 - Ensure Go checksum verification is active via `go.sum`.
 - Do not use mutable local `replace` directives or copy contract source code directly into consuming repositories.
 - Keep `GOWORK=off` during CI validation to prevent cross-workspace contamination.

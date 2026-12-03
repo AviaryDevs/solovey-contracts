@@ -9,7 +9,7 @@ import {root,verifySource} from './verify-source.mjs'
 function fixture(run) {
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'solovey-contracts-source-'))
   try {
-    for(const name of ['management/v1','tools/generate.mjs','go.mod','LICENSE','SOURCE_PROVENANCE.json']) {
+    for(const name of ['management/v1','tools/generate.mjs','go.mod','LICENSE','SOURCE_PROVENANCE.json','.github/solovey-sources.json']) {
       const destination=path.join(directory,name)
       fs.mkdirSync(path.dirname(destination),{recursive:true})
       fs.cpSync(path.join(root,name),destination,{recursive:true})
@@ -42,6 +42,14 @@ test('altered generator with old identity is rejected',()=>fixture(directory=>{
 test('wrong source module and local source substitution are rejected',()=>fixture(directory=>{
   fs.appendFileSync(path.join(directory,'go.mod'),'\nreplace example.invalid/source => ../source\n')
   assert.throws(()=>verifySource(directory),/module identity/)
+}))
+
+test('source projection tampering is rejected independently of the contract bundle',()=>fixture(directory=>{
+  const file=path.join(directory,'.github','solovey-sources.json')
+  const projection=JSON.parse(fs.readFileSync(file,'utf8'))
+  projection.references['contracts.module']='github.com/example/unreviewed-contracts'
+  fs.writeFileSync(file,JSON.stringify(projection)+'\n')
+  assert.throws(()=>verifySource(directory),/source registry projection digest drift/)
 }))
 
 test('generator detects output drift and rejects unsupported schema assertions',()=>fixture(directory=>{
